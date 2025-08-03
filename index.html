@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UserInsights Form</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #3f2b96, #a8c0ff);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.5);
+      width: 90%;
+      max-width: 400px;
+    }
+
+    h2 {
+      color: #ffcc00;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    h2::before {
+      content: "📝 ";
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      resize: none;
+      color: #333;
+      background-color: #f9f9f9;
+    }
+
+    textarea {
+      height: 100px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #ffcc00;
+      color: black;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #e6b800;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>UserInsights Form</h2>
+    <form id="feedbackForm">
+      <input type="text" id="name" placeholder="Your UserID" required />
+      <textarea id="message" placeholder="Your insights..." required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("feedbackForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !message) {
+        alert("Please fill in both Gmail and insights.");
+        return;
+      }
+
+      const payload = { name, message };
+
+      try {
+        const response = await fetch("https://rvujp3g8m5.execute-api.ap-south-1.amazonaws.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+          alert("✅ submitted successfully!");
+          form.reset();
+        } else {
+          alert("❌ Error: " + result.message);
+        }
+      } catch (err) {
+        console.error("Network error:", err);
+        alert("❌ Network error. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>
