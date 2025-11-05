@@ -1,121 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>UserInsights Form</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(to bottom right, #3f2b96, #a8c0ff);
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-    }
-
-    .form-container {
-      background-color: rgba(255, 255, 255, 0.1);
-      padding: 30px;
-      border-radius: 20px;
-      box-shadow: 0 0 12px rgba(0,0,0,0.5);
-      width: 90%;
-      max-width: 400px;
-    }
-
-    h2 {
-      color: #ffcc00;
-      margin-bottom: 20px;
-      text-align: center;
-    }
-
-    h2::before {
-      content: "📝 ";
-    }
-
-    input, textarea {
-      width: 100%;
-      padding: 12px;
-      margin: 10px 0;
-      border: none;
-      border-radius: 12px;
-      font-size: 16px;
-      resize: none;
-      color: #333;
-      background-color: #f9f9f9;
-    }
-
-    textarea {
-      height: 100px;
-    }
-
-    button {
-      width: 100%;
-      padding: 12px;
-      background-color: #ffcc00;
-      color: black;
-      border: none;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background-color: #e6b800;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech.Care</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="form-container">
-    <h2>UserInsights Form</h2>
-    <form id="feedbackForm">
-      <input type="text" id="name" placeholder="Your UserID" required />
-      <textarea id="message" placeholder="Your insights..." required></textarea>
-      <button type="submit">Submit</button>
-    </form>
-  </div>
-
-  <script>
-    const form = document.getElementById("feedbackForm");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-
-      const name = document.getElementById("name").value.trim();
-      const message = document.getElementById("message").value.trim();
-
-      if (!name || !message) {
-        alert("Please fill in both Gmail and insights.");
-        return;
-      }
-
-      const payload = { name, message };
-
-      try {
-        const response = await fetch("https://rvujp3g8m5.execute-api.ap-south-1.amazonaws.com/submit", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(payload)
-        });
-
-        const result = await response.json();
-
-        if (response.ok) {
-          alert("✅ submitted successfully!");
-          form.reset();
-        } else {
-          alert("❌ Error: " + result.message);
-        }
-      } catch (err) {
-        console.error("Network error:", err);
-        alert("❌ Network error. Please try again.");
-      }
-    });
-  </script>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="assets/logo.png" alt="Tech.Care Logo">
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#"><img src="assets/overview-icon.png" alt=""> Overview</a></li>
+                    <li class="active"><a href="#"><img src="assets/patients-icon.png" alt=""> Patients</a></li>
+                    <li><a href="#"><img src="assets/schedule-icon.png" alt=""> Schedule</a></li>
+                    <li><a href="#"><img src="assets/message-icon.png" alt=""> Message</a></li>
+                    <li><a href="#"><img src="assets/transactions-icon.png" alt=""> Transactions</a></li>
+                </ul>
+            </nav>
+            <div class="patients-section">
+                <div class="patients-header">
+                    <h2>Patients</h2>
+                    <img src="assets/search-icon.png" alt="Search" class="search-icon">
+                </div>
+                <ul class="patients-list">
+                </ul>
+            </div>
+            <div class="doctor-profile">
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h1>Diagnosis History</h1>
+                </div>
+                <div class="header-right">
+                </div>
+            </header>
+            <section class="diagnosis-history">
+                <div class="blood-pressure-chart">
+                    <canvas id="bloodPressureChart"></canvas>
+                </div>
+                <div class="vital-signs">
+                    <div class="vital">
+                        <img src="assets/respiratory-rate-icon.png" alt="Respiratory Rate">
+                        <p>Respiratory Rate</p>
+                        <h3>20 bpm</h3>
+                        <span>Normal</span>
+                    </div>
+                    <div class="vital">
+                        <img src="assets/temperature-icon.png" alt="Temperature">
+                        <p>Temperature</p>
+                        <h3>98.6°F</h3>
+                        <span>Normal</span>
+                    </div>
+                    <div class="vital">
+                        <img src="assets/heart-rate-icon.png" alt="Heart Rate">
+                        <p>Heart Rate</p>
+                        <h3>78 bpm</h3>
+                        <span class="lower-than-average">Lower than Average</span>
+                    </div>
+                </div>
+            </section>
+            <section class="diagnostic-list-section">
+                <h2>Diagnostic List</h2>
+                <div class="diagnostic-list-container">
+                    <table class="diagnostic-list">
+                        <thead>
+                            <tr>
+                                <th>Problem/Diagnosis</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <aside class="right-sidebar">
+            <div class="patient-details">
+            </div>
+            <section class="lab-results">
+                <h2>Lab Results</h2>
+                <ul>
+                </ul>
+            </section>
+        </aside>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
